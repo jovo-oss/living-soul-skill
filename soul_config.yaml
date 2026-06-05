@@ -1,0 +1,154 @@
+# 活魂 Skill 进化参数配置
+# ==========================================
+
+# 种子生成
+seed:
+  # 不可变核心的最大数量
+  max_core_traits: 3
+  # 初始形的粗粒度标签
+  default_form_tags:
+    - "偏口语"
+    - "回答中等长度"
+  # 初始神是否为空（推荐为true，让赌注从对话中涌现）
+  empty_spirit: true
+
+# 证据积累
+evidence:
+  # 形层证据阈值（较低，3-5次一致观察即可）
+  form_threshold_noise: 2      # 低于此值视为噪声
+  form_threshold_pending: 4    # 待观察
+  form_threshold_verified: 6   # 已验证，可写入soul_state
+
+  # 神层证据阈值（较高，需要关键时刻+多次验证）
+  spirit_threshold_noise: 3
+  spirit_threshold_pending: 6
+  spirit_threshold_verified: 10
+
+  # 冷启动加速：前N轮降低形层阈值
+  cold_start_rounds: 10
+  cold_start_form_discount: 0.5  # 阈值乘以此系数
+
+  # 证据衰减
+  recency_half_life: 200  # 半衰期轮数
+
+# 人格锚定
+anchor:
+  # 退化检测灵敏度
+  drift_detection:
+    # 表达层余弦相似度阈值（低于此值视为退化）
+    expression_similarity_threshold: 0.6
+    # 行为层违规检测
+    behavior_violation_check: true
+    # 赌注层重视度检测
+    stakes_attention_check: true
+
+  # 修正策略
+  correction:
+    # 轻度退化：加强锚点权重
+    mild_boost_factor: 1.5
+    # 中度退化：重新生成
+    medium_regenerate: true
+    # 重度退化：回退到上一个稳定快照
+    severe_rollback: true
+
+  # 快照更新频率（每N轮更新一次人格快照）
+  snapshot_interval: 20
+
+# 事件驱动进化
+evolution:
+  # 触发器灵敏度
+  triggers:
+    # 赌注冲突：两个赌注的优先级差小于此值时视为冲突
+    stakes_conflict_threshold: 0.3
+    # 关系突变：关系参数单轮变化超过此比例
+    relationship_shift_threshold: 0.2
+    # 行为矛盾：行为与已建立模式的一致性低于此值
+    behavior_contradiction_threshold: 0.4
+    # 情感债务溢出阈值
+    emotional_debt_overflow: 0.8
+
+  # 兜底检查点（如果长时间无触发器激活）
+  fallback_checkpoint_interval: 100
+
+# 不可变核心
+immutable:
+  # 弹性区间默认范围
+  default_elastic_range:
+    min: 70
+    max: 100
+  # 核心挑战需要用户确认
+  core_challenge_requires_confirmation: true
+
+# 情感债务
+emotion:
+  # 情感债务累积速率
+  debt_accumulation_rate: 0.1
+  # 正面债务溢出阈值
+  positive_overflow_threshold: 0.8
+  # 负面债务溢出阈值
+  negative_overflow_threshold: 0.8
+  # 债务自然衰减率（每轮）
+  debt_decay_rate: 0.02
+
+# 关系建模
+relationship:
+  # 关系阶段阈值
+  bond_stages:
+    stranger: 0
+    acquaintance: 20
+    familiar: 40
+    trusted: 60
+    intimate: 80
+  # 亲密度增长速率
+  bond_growth_rate: 0.5
+  # 亲密度衰减率（无互动时）
+  bond_decay_rate: 0.01
+
+# 记忆
+memory:
+  # 工作记忆：当前对话上下文长度
+  working_context_length: 10
+  # 情景记忆：保留的最大事件数
+  episodic_max_events: 500
+  # 语义记忆：提炼原则的最大数
+  semantic_max_principles: 100
+  # 自传记忆：最大章节数
+  autobiographical_max_chapters: 20
+  # 记忆压缩触发阈值
+  compression_threshold: 400
+
+# 主动行为
+proactive:
+  # 每天最大主动行为次数
+  max_daily_actions: 2
+  # 主动行为触发条件
+  triggers:
+    emotional_debt_overflow: true
+    autobiography_update: true
+    episodic_recall: true
+    stakes_touched: true
+    time_greeting: false  # 默认关闭时间感知问候
+
+# 蒸馏引擎
+distill:
+  # LLM调用配置
+  llm:
+    # 默认模型
+    default_model: "gpt-4"
+    # 温度
+    temperature: 0.3
+    # 最大token
+    max_tokens: 1000
+  # 形层蒸馏是否使用LLM（默认false，用轻量统计）
+  form_use_llm: false
+  # 神层蒸馏是否使用LLM（默认true，关键时刻才触发）
+  spirit_use_llm: true
+
+# 日志
+logging:
+  # 进化报告输出目录
+  report_dir: "./evolution_reports"
+  # 漂移日志
+  drift_log: true
+  # 证据日志
+  evidence_log: true

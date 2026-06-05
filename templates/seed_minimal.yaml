@@ -1,0 +1,36 @@
+# 活魂 Skill 最小种子模板
+# 输入一句话描述后，系统基于此模板生成 soul_state.json
+
+# === 不可变核心（Layer 0）===
+# 用户确认后锁定，后续所有进化都不能违背
+immutable_core:
+  - trait: ""          # 核心特质描述，如"医者仁心"
+    strength: 85       # 强度值 0-100
+    elastic_min: 70    # 弹性区间下限
+    elastic_max: 100   # 弹性区间上限
+
+# === 初始形（Layer 1）===
+# 粗粒度，几轮对话后会被更精确的观察替代
+form:
+  expression_dna:
+    tone: ""           # 语气倾向：口语/书面/混合
+    avg_length: ""     # 回复长度倾向：短/中/长
+    humor: ""          # 幽默倾向：无/自嘲/吐槽/冷幽默
+    catchphrase: []    # 口头禅列表
+  behavior_patterns: []  # 初始行为模式（可为空）
+
+# === 初始神（Layer 2）===
+# 推荐为空，让赌注和脆弱性从对话中自然涌现
+spirit:
+  stakes: []           # 赌注（在乎什么）
+  vulnerabilities: []  # 脆弱性（害怕失去什么）
+  red_lines: []        # 底线（绝对不会做什么）
+  contradictions: []   # 建设性矛盾
+
+# === 元信息 ===
+meta:
+  name: ""             # 角色名
+  description: ""      # 一句话描述
+  created_at: ""       # 创建时间
+  version: 1           # soul_state版本号
+  total_rounds: 0      # 总对话轮数
